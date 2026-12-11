@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "sample",
+  "name": "Skyward plugin example",
+  "version": "0.1",
+  "description": "Skyward plugin example",
+  "type": "ui-runtime",
+  "entry": "main",
+  "min_host_api": 1,
+  "protocol_version": 1,
+  "icon": "info",
+  "payload": "runtime.so",
+  "permissions": [
+    "display",
+    "touch-input"
+  ],
+  "localizations": {
+    "zh_CN": {
+      "name": "Skyward 示例",
+      "description": "一个简单的外挂示例。"
+    },
+    "zh_TW": {
+      "name": "Skyward 範例",
+      "description": "一個簡單的外掛範例。"
+    }
+  }
+}

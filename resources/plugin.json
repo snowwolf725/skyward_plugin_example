@@ -1,30 +1,32 @@
 {
   "schema": 1,
   "id": "example",
-  "name": "Skyward plugin example",
-  "version": "0.1",
-  "description": "Skyward plugin example",
+  "name": "Skyward network example",
+  "version": "0.2",
+  "description": "Smallest closed-loop proof of a plug-in GET through the host API.",
   "type": "ui-runtime",
   "category": "tools",
   "min_host_api": 1,
   "protocol_version": 1,
+  "icon": "info",
   "payload": "runtime.so",
   "permissions": [
     "display",
-    "touch-input"
+    "touch-input",
+    "network"
   ],
   "localizations": {
     "en": {
-      "summary": "Skyward Plugin example",
-      "description": "A simple example for plugin."
+      "summary": "Network plug-in example",
+      "description": "A GET through the host API, drawn on the detail page."
     },
     "zh_CN": {
-      "summary": "Skyward 插件示例",
-      "description": "一个简单的外挂示例。"
+      "summary": "网络插件示例",
+      "description": "通过主程序 API 发起 GET 并显示结果。"
     },
     "zh_TW": {
-      "summary": "Skyward 外掛範例",
-      "description": "一個簡單的外掛範例。"
+      "summary": "網路外掛範例",
+      "description": "透過主程式 API 發起 GET 並顯示結果。"
     }
   }
 }

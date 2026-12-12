@@ -68,6 +68,16 @@ pub struct HostApi {
     pub text_width: unsafe extern "C" fn(data: *mut c_void, px: f32, text: *const u8, len: usize) -> f32,
     /// Milliseconds since the epoch, for a plug-in that animates.
     pub now: unsafe extern "C" fn() -> u64,
+    /// Ask the host for one GET in the background. `url` is UTF-8 bytes,
+    /// not NUL-terminated. Returns the request's id, or 0 when it could
+    /// not be started. The host owns the network: a plug-in never opens a
+    /// socket of its own.
+    pub http_get: unsafe extern "C" fn(url: *const u8, url_len: usize) -> i32,
+    /// Take a GET's answer once it is there. Returns -1 while the answer is
+    /// on its way, -2 when the request failed (then `buf` holds the reason
+    /// as UTF-8), otherwise the number of body bytes copied into `buf`, at
+    /// most `cap`. An answer is taken once; later calls give -3.
+    pub http_poll: unsafe extern "C" fn(id: i32, buf: *mut u8, cap: usize) -> i32,
 }
 
 /// What a plug-in gives the host. Each function is optional to use but the

@@ -1,7 +1,9 @@
-//! A tiny plug-in built against the recovery's C boundary. It draws a card,
-//! counts taps and draws a point where the last one landed. It is the first
-//! proof that a `payload` library can own its page while Skyward keeps the
-//! framebuffer and the touchscreen.
+//! The smallest closed-loop proof that a plug-in can reach the network:
+//! ask the host for one GET, take its answer back through the host API and
+//! draw it. The plug-in opens no socket of its own; Skyward keeps the
+//! sockets, the DNS servers and the UI loop.
+//!
+//! ABI v1: the two network callbacks are simply part of `HostApi`.
 
 // The copied ABI exposes the full boundary; this example uses only part of it.
 #[allow(dead_code)]
@@ -10,65 +12,120 @@ mod abi;
 use abi::{ABI_VERSION, HostApi, PluginExports, TouchEvent};
 use std::os::raw::c_void;
 
+/// The store's catalogue: the same host already knows how to reach, so a
+/// working network shows a real answer here without another server.
+const URL: &str = "https://raw.githubusercontent.com/snowwolf725/skyward_plugins/refs/heads/main/catalog.json";
+/// The answer is small; the host copies at most this many bytes into it.
+const CAP: usize = 8192;
+
+enum State {
+    Waiting,
+    Done(usize),
+    Failed(String),
+}
+
 struct Instance {
     host: *const HostApi,
-    taps: u32,
-    last: Option<(f32, f32)>,
+    id: i32,
+    state: State,
+    body: Vec<u8>,
+    tried: u32,
+}
+
+/// Ask the host once more, remembering the id its answer comes back under.
+fn ask(me: &mut Instance) {
+    let host = unsafe { &*me.host };
+    me.id = unsafe { (host.http_get)(URL.as_ptr(), URL.len()) };
+    me.tried += 1;
+    me.body.clear();
+    me.state = if me.id == 0 {
+        State::Failed("the host would not start the GET".into())
+    } else {
+        State::Waiting
+    };
 }
 
 unsafe extern "C" fn create(host: *const HostApi) -> *mut c_void {
-    Box::into_raw(Box::new(Instance { host, taps: 0, last: None })) as *mut c_void
+    let mut me = Box::new(Instance { host, id: 0, state: State::Waiting, body: Vec::new(), tried: 0 });
+    ask(&mut me);
+    Box::into_raw(me) as *mut c_void
 }
 
 unsafe extern "C" fn destroy(instance: *mut c_void) {
     unsafe { drop(Box::from_raw(instance as *mut Instance)) };
 }
 
-/// Write a static string to the host without building a CString.
-fn put(text: &str) -> (*const u8, usize) {
-    (text.as_ptr(), text.len())
+/// Draw one line through the host's font.
+unsafe fn line(host: &HostApi, data: *mut c_void, text: &str, x: f32, baseline: f32, px: f32, color: u32) {
+    unsafe { (host.text)(data, x, baseline, px, color, text.as_ptr(), text.len()) };
+}
+
+/// Three short lines of the answer, safe to hand the host as UTF-8.
+fn preview(body: &[u8]) -> [String; 3] {
+    let text = String::from_utf8_lossy(body);
+    let clean: Vec<char> = text.chars().take(126).map(|c| if c.is_control() { ' ' } else { c }).collect();
+    let mut lines = [String::new(), String::new(), String::new()];
+    for (i, chunk) in clean.chunks(42).take(3).enumerate() {
+        lines[i] = chunk.iter().collect();
+    }
+    lines
 }
 
 unsafe extern "C" fn render(instance: *mut c_void, data: *mut c_void, w: u32, h: u32) {
-    let me = unsafe { &*(instance as *const Instance) };
+    let me = unsafe { &mut *(instance as *mut Instance) };
     let host = unsafe { &*me.host };
     let (w, h) = (w as f32, h as f32);
 
+    // The host's loop wakes and redraws as the answer arrives; this render
+    // is where the plug-in finally takes it.
+    if me.id != 0 {
+        let mut buf = [0u8; CAP];
+        let got = unsafe { (host.http_poll)(me.id, buf.as_mut_ptr(), buf.len()) };
+        match got {
+            -1 => {}
+            -2 => {
+                let reason = String::from_utf8_lossy(&buf);
+                let why: String = reason.trim_end_matches('\0').chars().take(80).collect();
+                me.state = State::Failed(why);
+                me.body.clear();
+                me.id = 0;
+            }
+            n if n >= 0 => {
+                let n = n as usize;
+                me.body = buf[..n.min(buf.len())].to_vec();
+                me.state = State::Done(me.body.len());
+                me.id = 0;
+            }
+            _ => me.id = 0,
+        }
+    }
+
     unsafe { (host.fill_rect)(data, 0.0, 0.0, w, h, 0xFF121820) };
     unsafe { (host.fill_round_rect)(data, 24.0, 24.0, w - 48.0, 116.0, 22.0, 0xFF263442) };
-    let (title, n) = put("AERA SysInfo prototype");
-    unsafe { (host.text)(data, 44.0, 82.0, 30.0, 0xFFFFFFFF, title, n) };
-    let (sub, n) = put("drawn by runtime.so through the host API");
-    unsafe { (host.text)(data, 44.0, 118.0, 18.0, 0xFF9FB3C8, sub, n) };
+    unsafe { line(host, data, "Network plug-in - ABI v1", 44.0, 82.0, 30.0, 0xFFFFFFFF) };
+    unsafe { line(host, data, "GET through the host's http_get / http_poll", 44.0, 118.0, 18.0, 0xFF9FB3C8) };
 
-    let taps = format!("Taps: {}", me.taps);
-    let (taps, n) = put(&taps);
-    unsafe { (host.text)(data, 44.0, 196.0, 38.0, 0xFF66D9EF, taps, n) };
+    let status = match &me.state {
+        State::Waiting => format!("ask #{}: waiting for the answer", me.tried),
+        State::Done(n) => format!("ask #{}: OK, {n} bytes", me.tried),
+        State::Failed(why) => format!("ask #{}: failed: {why}", me.tried),
+    };
+    unsafe { line(host, data, &status, 44.0, 196.0, 22.0, 0xFF66D9EF) };
+    // Keep the failure readable even when the reason is long.
+    unsafe { line(host, data, URL, 44.0, 232.0, 15.0, 0xFF9FB3C8) };
 
-    let (hint, n) = put("Touch the card. Press Back to return.");
-    unsafe { (host.text)(data, 44.0, 246.0, 18.0, 0xFF9FB3C8, hint, n) };
-
-    let bar_y = 292.0;
-    unsafe { (host.fill_round_rect)(data, 44.0, bar_y, w - 88.0, 8.0, 4.0, 0xFF35485C) };
-    let filled = ((w - 88.0) * (me.taps % 10) as f32 / 9.0).max(4.0);
-    unsafe { (host.fill_round_rect)(data, 44.0, bar_y, filled, 8.0, 4.0, 0xFF4CAF50) };
-
-    if let Some((x, y)) = me.last {
-        unsafe { (host.fill_rect)(data, x - 3.0, y - 3.0, 6.0, 6.0, 0xFFFFB74D) };
+    for (i, text) in preview(&me.body).iter().enumerate() {
+        unsafe { line(host, data, text, 44.0, 292.0 + i as f32 * 30.0, 18.0, 0xFFCFE3F5) };
     }
+    unsafe { line(host, data, "Touch to ask again. Press Back to leave.", 44.0, (h - 40.0).max(400.0), 18.0, 0xFF9FB3C8) };
+
     // Keep the host's clock in use so an animating plug-in has it.
     let _ = unsafe { (host.now)() };
 }
 
 unsafe extern "C" fn touch(instance: *mut c_void, event: TouchEvent) -> u8 {
-    let me = unsafe { &mut *(instance as *mut Instance) };
-    match event.kind {
-        0 => {
-            me.taps += 1;
-            me.last = Some((event.x, event.y));
-        }
-        1 => me.last = Some((event.x, event.y)),
-        _ => me.last = None,
+    if event.kind == 0 {
+        ask(unsafe { &mut *(instance as *mut Instance) });
     }
     1
 }

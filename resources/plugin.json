@@ -15,12 +15,16 @@
     "touch-input"
   ],
   "localizations": {
+    "en": {
+      "name": "Skyward Plugin example",
+      "description": "A simple example for plugin."
+    },
     "zh_CN": {
-      "name": "Skyward 示例",
+      "name": "Skyward 插件示例",
       "description": "一个简单的外挂示例。"
     },
     "zh_TW": {
-      "name": "Skyward 範例",
+      "name": "Skyward 外掛範例",
       "description": "一個簡單的外掛範例。"
     }
   }

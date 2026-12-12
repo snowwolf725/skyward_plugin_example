@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "id": "sample",
+  "id": "example",
   "name": "Skyward plugin example",
   "version": "0.1",
   "description": "Skyward plugin example",

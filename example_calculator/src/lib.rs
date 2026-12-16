@@ -2,7 +2,10 @@
 //! multiplication and division on a touch keypad, drawn entirely through
 //! the host API (ABI v1). The plug-in opens no file and no socket; Skyward
 //! owns the panel and the touchscreen and hands this library a rectangle
-//! to draw into plus the touches that land in it.
+//! to draw into plus the touches that land in it. The file callbacks
+//! appended to `HostApi` in the current v1 layout are available but this
+//! calculator does not need them. There is no clock callback either: a
+//! plug-in gets time from `std::time` when it needs it.
 //!
 //! The arithmetic lives in [`calc`], which knows nothing about drawing.
 
@@ -250,9 +253,6 @@ unsafe extern "C" fn render(instance: *mut c_void, data: *mut c_void, w: u32, h:
         };
         unsafe { centred(host, data, button.label, rect, label_px, ink) };
     }
-
-    // Keep the host's clock in use so an animating plug-in has it.
-    let _ = unsafe { (host.now)() };
 }
 
 unsafe extern "C" fn touch(instance: *mut c_void, event: TouchEvent) -> u8 {

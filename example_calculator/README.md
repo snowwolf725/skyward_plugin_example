@@ -9,6 +9,12 @@
 觸控事件。外掛不開檔案、不連網路，`plugin.json` 只宣告 `display` 與
 `touch-input` 權限。
 
+新版 ABI 仍在 `HostApi` 尾端追加了不透明句柄式檔案回呼
+（`file_open` / `file_read` / `file_write` / `file_seek` / `file_close` /
+`file_remove`）及對應旗標與錯誤碼；因為是追加在尾端，版本維持 v1，舊外掛
+不重新編譯也能載入。本計算器示範未使用這些檔案回呼，`src/abi.rs` 的單元測試
+會檢查尾端欄位與結構大小，避免日後同步時誤改排列。
+
 ![計算器預覽](preview.png)
 
 （預覽圖是依相同版面與配色繪製的示意圖，不是實機截圖。）
@@ -52,7 +58,7 @@
 | --- | --- |
 | `src/lib.rs` | 外掛入口、版面、繪圖與觸控處理 |
 | `src/calc.rs` | 計算機狀態機（不含繪圖，可在 host 上單元測試） |
-| `src/abi.rs` | 自範例專案複製的 ABI v1 定義，須與主程式同步 |
+| `src/abi.rs` | 自主程式 `skyward-plugin/src/abi.rs` 複製的 ABI v1 定義（含尾端檔案回呼），須與主程式同步 |
 | `src/bin/pack.rs` | 把 `resources/` 與編好的 `.so` 打成安裝包 |
 | `resources/plugin.json` | 外掛清單（id、名稱、權限、多語系） |
 

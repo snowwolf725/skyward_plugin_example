@@ -3,7 +3,9 @@
 //! draw it. The plug-in opens no socket of its own; Skyward keeps the
 //! sockets, the DNS servers and the UI loop.
 //!
-//! ABI v1: the two network callbacks are simply part of `HostApi`.
+//! ABI v1: the two network callbacks are simply part of `HostApi`. The file
+//! callbacks appended later to `HostApi` are not used by this example. There
+//! is no clock callback; a plug-in gets time from `std::time` itself.
 
 // The copied ABI exposes the full boundary; this example uses only part of it.
 #[allow(dead_code)]
@@ -118,9 +120,6 @@ unsafe extern "C" fn render(instance: *mut c_void, data: *mut c_void, w: u32, h:
         unsafe { line(host, data, text, 44.0, 292.0 + i as f32 * 30.0, 18.0, 0xFFCFE3F5) };
     }
     unsafe { line(host, data, "Touch to ask again. Press Back to leave.", 44.0, (h - 40.0).max(400.0), 18.0, 0xFF9FB3C8) };
-
-    // Keep the host's clock in use so an animating plug-in has it.
-    let _ = unsafe { (host.now)() };
 }
 
 unsafe extern "C" fn touch(instance: *mut c_void, event: TouchEvent) -> u8 {

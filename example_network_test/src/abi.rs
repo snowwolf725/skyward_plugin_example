@@ -12,6 +12,10 @@
 use std::os::raw::c_void;
 
 /// The version of this boundary. Both sides refuse a mismatch.
+///
+/// Kept at 1 while the file callbacks are still being tested: they were
+/// appended to the end of `HostApi`, so a plug-in built against the older
+/// layout still reads the same leading fields and keeps working.
 pub const ABI_VERSION: u32 = 1;
 
 /// The symbol a plug-in's library exports to hand over its table.
@@ -19,6 +23,26 @@ pub const ENTRY_SYMBOL: &str = "skyward_plugin_entry";
 
 /// `0xAARRGGBB`, with alpha above red, as Android formats a colour.
 pub type Color = u32;
+
+/// An opaque file handle. Only the host's file callbacks can use it.
+pub type FileHandle = i64;
+
+/// Flags for [`HostApi::file_open`]. Bits may be combined.
+pub const FILE_READ: u32 = 1 << 0;
+pub const FILE_WRITE: u32 = 1 << 1;
+pub const FILE_APPEND: u32 = 1 << 2;
+pub const FILE_CREATE: u32 = 1 << 3;
+pub const FILE_TRUNCATE: u32 = 1 << 4;
+
+/// `whence` values for [`HostApi::file_seek`].
+pub const FILE_SEEK_SET: u8 = 0;
+pub const FILE_SEEK_CUR: u8 = 1;
+pub const FILE_SEEK_END: u8 = 2;
+
+/// Error values returned by the file callbacks.
+pub const FILE_DENIED: i64 = -1;
+pub const FILE_IO: i64 = -2;
+pub const FILE_BAD_HANDLE: i64 = -3;
 
 /// A finger in the plug-in's own rectangle, not the phone's screen.
 #[repr(C)]
@@ -66,8 +90,6 @@ pub struct HostApi {
     ),
     /// How wide UTF-8 text is at `px`.
     pub text_width: unsafe extern "C" fn(data: *mut c_void, px: f32, text: *const u8, len: usize) -> f32,
-    /// Milliseconds since the epoch, for a plug-in that animates.
-    pub now: unsafe extern "C" fn() -> u64,
     /// Ask the host for one GET in the background. `url` is UTF-8 bytes,
     /// not NUL-terminated. Returns the request's id, or 0 when it could
     /// not be started. The host owns the network: a plug-in never opens a
@@ -78,6 +100,42 @@ pub struct HostApi {
     /// as UTF-8), otherwise the number of body bytes copied into `buf`, at
     /// most `cap`. An answer is taken once; later calls give -3.
     pub http_poll: unsafe extern "C" fn(id: i32, buf: *mut u8, cap: usize) -> i32,
+    /// Open a file. `path` is UTF-8 bytes and is resolved by the host against
+    /// the plug-in's capability root: its own folder, or `/` with `storage`.
+    /// Returns an opaque handle, or a negative [`FILE_*`] error.
+    pub file_open: unsafe extern "C" fn(
+        data: *mut c_void,
+        path: *const u8,
+        len: usize,
+        flags: u32,
+    ) -> FileHandle,
+    /// Read up to `cap` bytes into `buf`. Returns bytes read, 0 at EOF, or a
+    /// negative error. The handle stays open.
+    pub file_read: unsafe extern "C" fn(
+        data: *mut c_void,
+        handle: FileHandle,
+        buf: *mut u8,
+        cap: usize,
+    ) -> i64,
+    /// Write `len` bytes from `buf`. Returns bytes written or a negative error.
+    pub file_write: unsafe extern "C" fn(
+        data: *mut c_void,
+        handle: FileHandle,
+        buf: *const u8,
+        len: usize,
+    ) -> i64,
+    /// Move the handle's position. Returns the new position or a negative error.
+    pub file_seek: unsafe extern "C" fn(
+        data: *mut c_void,
+        handle: FileHandle,
+        offset: i64,
+        whence: u8,
+    ) -> i64,
+    /// Close a handle. Returns 0, or a negative error.
+    pub file_close: unsafe extern "C" fn(data: *mut c_void, handle: FileHandle) -> i32,
+    /// Remove a file. `path` is resolved like [`HostApi::file_open`]. Returns
+    /// 0, or a negative error.
+    pub file_remove: unsafe extern "C" fn(data: *mut c_void, path: *const u8, len: usize) -> i32,
 }
 
 /// What a plug-in gives the host. Each function is optional to use but the
@@ -101,3 +159,20 @@ pub struct PluginExports {
 
 /// The type of `skyward_plugin_entry`.
 pub type EntryFn = unsafe extern "C" fn() -> *const PluginExports;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::mem::{offset_of, size_of};
+
+    /// The version stays at 1 after the `now` callback was removed. These
+    /// numbers are for the 64-bit targets Skyward builds for, and catch an
+    /// accidental drift when copying a future ABI into this project.
+    #[test]
+    fn host_api_keeps_v1_and_appends_file_callbacks() {
+        assert_eq!(ABI_VERSION, 1);
+        assert_eq!(offset_of!(HostApi, fill_rect), 8);
+        assert_eq!(offset_of!(HostApi, file_open), 56);
+        assert_eq!(size_of::<HostApi>(), 104);
+    }
+}

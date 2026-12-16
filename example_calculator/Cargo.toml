@@ -1,0 +1,30 @@
+[package]
+name = "skyward-plugin-calculator"
+version = "0.1.1"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "A calculator plug-in for Skyward Recovery"
+
+# Standalone project: never attach to a parent Cargo workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# The packer is a host-only tool. It is skipped unless its feature is on, so
+# `cargo ndk build --release` still produces only the plug-in library.
+[[bin]]
+name = "pack"
+path = "src/bin/pack.rs"
+required-features = ["pack"]
+
+[features]
+pack = ["dep:zip"]
+
+[dependencies]
+zip = { version = "2", optional = true, default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "z"
+panic = "abort"
+strip = true

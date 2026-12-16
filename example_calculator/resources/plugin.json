@@ -1,0 +1,34 @@
+{
+  "category": "tools",
+  "description": "A touch calculator with addition, subtraction, multiplication and division.",
+  "icon": "terminal",
+  "id": "calculator",
+  "localizations": {
+    "en": {
+      "description": "A touch calculator with addition, subtraction, multiplication, division, percent and sign toggle.",
+      "name": "Calculator",
+      "summary": "Add, subtract, multiply and divide"
+    },
+    "zh_CN": {
+      "description": "触控计算器，支持加、减、乘、除、百分比与正负号切换。",
+      "name": "计算器",
+      "summary": "加、减、乘、除"
+    },
+    "zh_TW": {
+      "description": "觸控計算器，支援加、減、乘、除、百分比與正負號切換。",
+      "name": "計算器",
+      "summary": "加、減、乘、除"
+    }
+  },
+  "min_host_api": 1,
+  "name": "Skyward Calculator",
+  "payload": "runtime.so",
+  "permissions": [
+    "display",
+    "touch-input"
+  ],
+  "protocol_version": 1,
+  "schema": 1,
+  "type": "ui-runtime",
+  "version": "0.1.1"
+}

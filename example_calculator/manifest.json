@@ -3,7 +3,7 @@
       "name": "Skyward Calculator",
       "version": "0.1.2",
       "category": "tools",
-      "summary": "A touch calculator with addition, subtraction, multiplication and division.A touch calculator with addition, subtraction, multiplication and division.",
+      "summary": "A touch calculator with addition, subtraction, multiplication and division.",
       "screenshot": "https://github.com/snowwolf725/skyward_plugin_example/blob/main/example_calculator/preview.png?raw=true",
       "plugin_info_url": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example_calculator/resources/plugin.json",
       "package_url": "https://github.com/snowwolf725/skyward_plugin_example/releases/download/v0.1.2/calculator.zip",

@@ -1,0 +1,35 @@
+{
+  "category": "multimedia",
+  "description": "Browse folders and PNG/JPEG images on shared storage, with thumbnails and a full-screen viewer.",
+  "icon": "layers",
+  "id": "image-browser",
+  "localizations": {
+    "en": {
+      "description": "A file browser that shows only folders and PNG/JPEG images as thumbnails; tap one to view it full-screen.",
+      "name": "Image Browser",
+      "summary": "Browse PNG and JPEG images"
+    },
+    "zh_CN": {
+      "description": "只显示文件夹与 PNG/JPEG 图片缩略图的文件浏览器，点选图片可全屏查看。",
+      "name": "图片浏览器",
+      "summary": "浏览 PNG 与 JPEG 图片"
+    },
+    "zh_TW": {
+      "description": "只顯示資料夾與 PNG/JPEG 圖片縮圖的檔案瀏覽器，點選圖片可全螢幕查看。",
+      "name": "圖片瀏覽器",
+      "summary": "瀏覽 PNG 與 JPEG 圖片"
+    }
+  },
+  "min_host_api": 1,
+  "name": "Skyward Image Browser",
+  "payload": "runtime.so",
+  "permissions": [
+    "display",
+    "touch-input",
+    "storage"
+  ],
+  "protocol_version": 1,
+  "schema": 1,
+  "type": "ui-runtime",
+  "version": "0.1.0"
+}

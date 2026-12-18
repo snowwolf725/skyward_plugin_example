@@ -1,0 +1,32 @@
+[package]
+name = "skyward-plugin-image-browser"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "An image browser plug-in for Skyward Recovery"
+
+# Standalone project: never attach to a parent Cargo workspace.
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# The packer is a host-only tool. It is skipped unless its feature is on, so
+# `cargo ndk build --release` still produces only the plug-in library.
+[[bin]]
+name = "pack"
+path = "src/bin/pack.rs"
+required-features = ["pack"]
+
+[features]
+pack = ["dep:zip"]
+
+[dependencies]
+png = "0.17"
+zune-jpeg = "0.4"
+zip = { version = "2", optional = true, default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "z"
+panic = "abort"
+strip = true

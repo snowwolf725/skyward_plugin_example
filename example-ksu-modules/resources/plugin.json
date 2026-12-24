@@ -1,0 +1,35 @@
+{
+  "category": "tools",
+  "description": "Enable, disable, or mark KernelSU modules in /data/adb/modules for removal at the next boot.",
+  "icon": "terminal",
+  "id": "ksu-modules",
+  "localizations": {
+    "en": {
+      "description": "Lists the KernelSU modules under /data/adb/modules and toggles their disable and remove marker files. Changes take effect at the next boot; a removal can be cancelled before rebooting.",
+      "name": "KernelSU Modules",
+      "summary": "Enable, disable, or remove KernelSU modules"
+    },
+    "zh_CN": {
+      "description": "列出 /data/adb/modules 下的 KernelSU 模块，可切换 disable 与 remove 标记文件。关闭或卸载都要下次开机才生效，卸载在重启前可以取消。",
+      "name": "模块管理",
+      "summary": "启用、禁用或移除 KernelSU 模块"
+    },
+    "zh_TW": {
+      "description": "列出 /data/adb/modules 下的 KernelSU 模組，可切換 disable 與 remove 標記檔案。停用或移除都要下次開機才生效，移除在重開機前可以取消。",
+      "name": "模組管理",
+      "summary": "啟用、禁用或移除 KernelSU 模組"
+    }
+  },
+  "min_host_api": 1,
+  "name": "Skyward KernelSU Modules",
+  "payload": "runtime.so",
+  "permissions": [
+    "display",
+    "touch-input",
+    "storage"
+  ],
+  "protocol_version": 1,
+  "schema": 1,
+  "type": "ui-runtime",
+  "version": "0.1.0"
+}

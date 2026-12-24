@@ -1,0 +1,27 @@
+[package]
+name = "skyward-plugin-ksu-modules"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "A KernelSU module manager plug-in for Skyward Recovery"
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "pack"
+path = "src/bin/pack.rs"
+required-features = ["pack"]
+
+[features]
+pack = ["dep:zip"]
+
+[dependencies]
+zip = { version = "2", optional = true, default-features = false, features = ["deflate"] }
+
+[profile.release]
+opt-level = "z"
+panic = "abort"
+strip = true

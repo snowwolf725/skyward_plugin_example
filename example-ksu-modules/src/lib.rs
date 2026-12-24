@@ -636,6 +636,9 @@ mod sim {
     ) -> i32 {
         0
     }
+    unsafe extern "C" fn locale(_: *mut c_void, _: *mut u8, _: usize) -> i32 {
+        abi::LOCALE_ERROR
+    }
 
     fn fake_host() -> HostApi {
         HostApi {
@@ -657,6 +660,7 @@ mod sim {
             dir_close,
             stat,
             bitmap_draw: bitmap,
+            locale,
         }
     }
 

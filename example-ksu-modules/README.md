@@ -12,7 +12,7 @@ A Skyward Recovery plug-in that manages KernelSU modules under
   a removal can be cancelled before rebooting.
 - Drag to scroll, or use the volume keys.
 
-Built against the Skyward `feat-plugin` ABI (`0898702`); needs the
+Built against the Skyward `feat-plugin` ABI (`dd7e282`); needs the
 `storage` permission so the host resolves paths from `/`, and `/data`
 must be decrypted/mounted for the module list to appear.
 

@@ -58,7 +58,7 @@
 | --- | --- |
 | `src/lib.rs` | 外掛入口、版面、繪圖與觸控處理 |
 | `src/calc.rs` | 計算機狀態機（不含繪圖，可在 host 上單元測試） |
-| `src/abi.rs` | 自主程式 `skyward-plugin/src/abi.rs` 複製的 ABI v1 定義（含尾端檔案回呼），須與主程式同步 |
+| `src/abi.rs` | 自主程式 `skyward-plugin/src/abi.rs` 複製的 ABI v1 定義（含尾端檔案、目錄、位圖與語系回呼），須與主程式同步 |
 | `src/bin/pack.rs` | 把 `resources/` 與編好的 `.so` 打成安裝包 |
 | `resources/plugin.json` | 外掛清單（id、名稱、權限、多語系） |
 

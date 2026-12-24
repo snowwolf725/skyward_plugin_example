@@ -4,10 +4,70 @@
   "icon": "terminal",
   "id": "calculator",
   "localizations": {
+    "de_DE": {
+      "description": "Ein Touch-Rechner mit Addition, Subtraktion, Multiplikation, Division, Prozent und Vorzeichenwechsel.",
+      "name": "Rechner",
+      "summary": "Addieren, subtrahieren, multiplizieren und dividieren"
+    },
     "en": {
       "description": "A touch calculator with addition, subtraction, multiplication, division, percent and sign toggle.",
       "name": "Calculator",
       "summary": "Add, subtract, multiply and divide"
+    },
+    "es_ES": {
+      "description": "Una calculadora táctil con suma, resta, multiplicación, división, porcentaje y cambio de signo.",
+      "name": "Calculadora",
+      "summary": "Sumar, restar, multiplicar y dividir"
+    },
+    "fr_FR": {
+      "description": "Une calculatrice tactile avec addition, soustraction, multiplication, division, pourcentage et inversion du signe.",
+      "name": "Calculatrice",
+      "summary": "Addition, soustraction, multiplication et division"
+    },
+    "id_ID": {
+      "description": "Kalkulator sentuh dengan penjumlahan, pengurangan, perkalian, pembagian, persen, dan ubah tanda.",
+      "name": "Kalkulator",
+      "summary": "Tambah, kurang, kali dan bagi"
+    },
+    "it_IT": {
+      "description": "Una calcolatrice touch con addizione, sottrazione, moltiplicazione, divisione, percentuale e cambio di segno.",
+      "name": "Calcolatrice",
+      "summary": "Addizione, sottrazione, moltiplicazione e divisione"
+    },
+    "ja_JP": {
+      "description": "加算・減算・乗算・除算、パーセント計算、符号切り替えに対応したタッチ電卓です。",
+      "name": "電卓",
+      "summary": "足し算・引き算・掛け算・割り算"
+    },
+    "pl_PL": {
+      "description": "Kalkulator dotykowy z dodawaniem, odejmowaniem, mnożeniem, dzieleniem, procentami i zmianą znaku.",
+      "name": "Kalkulator",
+      "summary": "Dodawanie, odejmowanie, mnożenie i dzielenie"
+    },
+    "pt_BR": {
+      "description": "Uma calculadora por toque com adição, subtração, multiplicação, divisão, porcentagem e alternância de sinal.",
+      "name": "Calculadora",
+      "summary": "Somar, subtrair, multiplicar e dividir"
+    },
+    "ru_RU": {
+      "description": "Сенсорный калькулятор со сложением, вычитанием, умножением, делением, процентами и сменой знака.",
+      "name": "Калькулятор",
+      "summary": "Сложение, вычитание, умножение и деление"
+    },
+    "tr_TR": {
+      "description": "Toplama, çıkarma, çarpma, bölme, yüzde ve işaret değiştirme özellikli dokunmatik hesap makinesi.",
+      "name": "Hesap Makinesi",
+      "summary": "Toplama, çıkarma, çarpma ve bölme"
+    },
+    "uk_UA": {
+      "description": "Сенсорний калькулятор із додаванням, відніманням, множенням, діленням, відсотками та зміною знака.",
+      "name": "Калькулятор",
+      "summary": "Додавання, віднімання, множення та ділення"
+    },
+    "vi_VN": {
+      "description": "Máy tính cảm ứng hỗ trợ cộng, trừ, nhân, chia, phần trăm và đổi dấu.",
+      "name": "Máy tính",
+      "summary": "Cộng, trừ, nhân và chia"
     },
     "zh_CN": {
       "description": "触控计算器，支持加、减、乘、除、百分比与正负号切换。",

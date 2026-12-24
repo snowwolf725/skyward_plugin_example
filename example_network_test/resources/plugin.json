@@ -16,17 +16,80 @@
     "network"
   ],
   "localizations": {
+    "de_DE": {
+      "description": "Eine GET-Anfrage über die Host-API, deren Ergebnis auf der Detailseite angezeigt wird.",
+      "name": "Netzwerk-Beispiel",
+      "summary": "Beispiel für ein Netzwerk-Plug-in"
+    },
     "en": {
-      "summary": "Network plug-in example",
-      "description": "A GET through the host API, drawn on the detail page."
+      "description": "A GET through the host API, drawn on the detail page.",
+      "name": "Network Example",
+      "summary": "Network plug-in example"
+    },
+    "es_ES": {
+      "description": "Una solicitud GET a través de la API del anfitrión, mostrada en la página de detalles.",
+      "name": "Ejemplo de red",
+      "summary": "Ejemplo de complemento de red"
+    },
+    "fr_FR": {
+      "description": "Une requête GET via l'API hôte, affichée sur la page de détails.",
+      "name": "Exemple réseau",
+      "summary": "Exemple de plug-in réseau"
+    },
+    "id_ID": {
+      "description": "Permintaan GET melalui API host, ditampilkan di halaman detail.",
+      "name": "Contoh Jaringan",
+      "summary": "Contoh plug-in jaringan"
+    },
+    "it_IT": {
+      "description": "Una richiesta GET tramite l'API host, visualizzata nella pagina dei dettagli.",
+      "name": "Esempio di rete",
+      "summary": "Esempio di plug-in di rete"
+    },
+    "ja_JP": {
+      "description": "ホスト API を通じて送信した GET リクエストの結果を詳細ページに表示します。",
+      "name": "ネットワークの例",
+      "summary": "ネットワーク プラグインの例"
+    },
+    "pl_PL": {
+      "description": "Żądanie GET przez API hosta, wyświetlane na stronie szczegółów.",
+      "name": "Przykład sieciowy",
+      "summary": "Przykład wtyczki sieciowej"
+    },
+    "pt_BR": {
+      "description": "Uma requisição GET pela API do host, exibida na página de detalhes.",
+      "name": "Exemplo de rede",
+      "summary": "Exemplo de plug-in de rede"
+    },
+    "ru_RU": {
+      "description": "GET-запрос через API хоста, результат которого отображается на странице сведений.",
+      "name": "Пример работы с сетью",
+      "summary": "Пример сетевого модуля"
+    },
+    "tr_TR": {
+      "description": "Ana program API'si üzerinden gönderilen bir GET isteği; sonuç ayrıntı sayfasında gösterilir.",
+      "name": "Ağ Örneği",
+      "summary": "Ağ eklentisi örneği"
+    },
+    "uk_UA": {
+      "description": "GET-запит через API хоста, результат якого відображається на сторінці відомостей.",
+      "name": "Приклад роботи з мережею",
+      "summary": "Приклад мережевого плагіна"
+    },
+    "vi_VN": {
+      "description": "Một yêu cầu GET qua API của máy chủ, hiển thị trên trang chi tiết.",
+      "name": "Ví dụ mạng",
+      "summary": "Ví dụ plug-in mạng"
     },
     "zh_CN": {
-      "summary": "网络插件示例",
-      "description": "通过主程序 API 发起 GET 并显示结果。"
+      "description": "通过主程序 API 发起 GET 并显示结果。",
+      "name": "网络示例",
+      "summary": "网络插件示例"
     },
     "zh_TW": {
-      "summary": "網路外掛範例",
-      "description": "透過主程式 API 發起 GET 並顯示結果。"
+      "description": "透過主程式 API 發起 GET 並顯示結果。",
+      "name": "網路範例",
+      "summary": "網路外掛範例"
     }
   }
 }

@@ -4,10 +4,70 @@
   "icon": "terminal",
   "id": "ksu-modules",
   "localizations": {
+    "de_DE": {
+      "description": "Listet die KernelSU-Module unter /data/adb/modules auf und schaltet deren Markierungsdateien disable und remove um. Änderungen werden beim nächsten Boot wirksam; eine Entfernung kann vor dem Neustart abgebrochen werden.",
+      "name": "KernelSU-Module",
+      "summary": "KernelSU-Module aktivieren, deaktivieren oder entfernen"
+    },
     "en": {
       "description": "Lists the KernelSU modules under /data/adb/modules and toggles their disable and remove marker files. Changes take effect at the next boot; a removal can be cancelled before rebooting.",
       "name": "KernelSU Modules",
       "summary": "Enable, disable, or remove KernelSU modules"
+    },
+    "es_ES": {
+      "description": "Enumera los módulos KernelSU en /data/adb/modules y alterna sus archivos marcadores disable y remove. Los cambios surten efecto en el próximo arranque; una eliminación puede cancelarse antes de reiniciar.",
+      "name": "Módulos KernelSU",
+      "summary": "Activar, desactivar o eliminar módulos KernelSU"
+    },
+    "fr_FR": {
+      "description": "Liste les modules KernelSU dans /data/adb/modules et bascule leurs fichiers marqueurs disable et remove. Les modifications prennent effet au prochain démarrage ; une suppression peut être annulée avant le redémarrage.",
+      "name": "Modules KernelSU",
+      "summary": "Activer, désactiver ou supprimer des modules KernelSU"
+    },
+    "id_ID": {
+      "description": "Mencantumkan modul KernelSU di /data/adb/modules dan mengubah berkas penanda disable serta remove. Perubahan berlaku pada boot berikutnya; penghapusan dapat dibatalkan sebelum reboot.",
+      "name": "Modul KernelSU",
+      "summary": "Aktifkan, nonaktifkan, atau hapus modul KernelSU"
+    },
+    "it_IT": {
+      "description": "Elenca i moduli KernelSU in /data/adb/modules e attiva o disattiva i file marker disable e remove. Le modifiche hanno effetto al prossimo avvio; una rimozione può essere annullata prima del riavvio.",
+      "name": "Moduli KernelSU",
+      "summary": "Abilita, disabilita o rimuovi i moduli KernelSU"
+    },
+    "ja_JP": {
+      "description": "/data/adb/modules 配下の KernelSU モジュールを一覧表示し、disable および remove マーカーファイルを切り替えます。変更は次回起動時に反映され、削除は再起動前に取り消せます。",
+      "name": "KernelSU モジュール",
+      "summary": "KernelSU モジュールの有効化・無効化・削除"
+    },
+    "pl_PL": {
+      "description": "Wyświetla moduły KernelSU w /data/adb/modules i przełącza ich pliki znaczników disable oraz remove. Zmiany wchodzą w życie przy następnym uruchomieniu; usunięcie można anulować przed restartem.",
+      "name": "Moduły KernelSU",
+      "summary": "Włączaj, wyłączaj lub usuwaj moduły KernelSU"
+    },
+    "pt_BR": {
+      "description": "Lista os módulos KernelSU em /data/adb/modules e alterna seus arquivos marcadores disable e remove. As alterações têm efeito na próxima inicialização; uma remoção pode ser cancelada antes de reiniciar.",
+      "name": "Módulos KernelSU",
+      "summary": "Ativar, desativar ou remover módulos KernelSU"
+    },
+    "ru_RU": {
+      "description": "Выводит список модулей KernelSU в /data/adb/modules и переключает их файлы-метки disable и remove. Изменения вступают в силу при следующей загрузке; удаление можно отменить до перезагрузки.",
+      "name": "Модули KernelSU",
+      "summary": "Включайте, отключайте или удаляйте модули KernelSU"
+    },
+    "tr_TR": {
+      "description": "/data/adb/modules altındaki KernelSU modüllerini listeler ve disable ile remove işaret dosyalarını açıp kapatır. Değişiklikler bir sonraki açılışta etkili olur; kaldırma yeniden başlatmadan önce iptal edilebilir.",
+      "name": "KernelSU Modülleri",
+      "summary": "KernelSU modüllerini etkinleştirin, devre dışı bırakın veya kaldırın"
+    },
+    "uk_UA": {
+      "description": "Показує модулі KernelSU у /data/adb/modules і перемикає їхні файли-мітки disable та remove. Зміни набувають чинності під час наступного завантаження; видалення можна скасувати до перезавантаження.",
+      "name": "Модулі KernelSU",
+      "summary": "Увімкнення, вимкнення або видалення модулів KernelSU"
+    },
+    "vi_VN": {
+      "description": "Liệt kê các mô-đun KernelSU trong /data/adb/modules và chuyển đổi tệp đánh dấu disable cùng remove. Thay đổi có hiệu lực ở lần khởi động tiếp theo; có thể hủy việc xóa trước khi khởi động lại.",
+      "name": "Mô-đun KernelSU",
+      "summary": "Bật, tắt hoặc xóa mô-đun KernelSU"
     },
     "zh_CN": {
       "description": "列出 /data/adb/modules 下的 KernelSU 模块，可切换 disable 与 remove 标记文件。关闭或卸载都要下次开机才生效，卸载在重启前可以取消。",

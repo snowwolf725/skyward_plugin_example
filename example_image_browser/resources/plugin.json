@@ -4,10 +4,70 @@
   "icon": "layers",
   "id": "image-browser",
   "localizations": {
+    "de_DE": {
+      "description": "Ein Dateibrowser, der nur Ordner und PNG/JPEG-Bilder als Vorschaubilder anzeigt; tippen Sie auf ein Bild, um es Vollbild zu betrachten.",
+      "name": "Bildbetrachter",
+      "summary": "PNG- und JPEG-Bilder durchsuchen"
+    },
     "en": {
       "description": "A file browser that shows only folders and PNG/JPEG images as thumbnails; tap one to view it full-screen.",
       "name": "Image Browser",
       "summary": "Browse PNG and JPEG images"
+    },
+    "es_ES": {
+      "description": "Un explorador de archivos que muestra solo carpetas e imágenes PNG/JPEG como miniaturas; toque una imagen para verla a pantalla completa.",
+      "name": "Visor de imágenes",
+      "summary": "Explorar imágenes PNG y JPEG"
+    },
+    "fr_FR": {
+      "description": "Un explorateur de fichiers qui affiche uniquement les dossiers et les images PNG/JPEG en miniatures ; touchez une image pour l'afficher en plein écran.",
+      "name": "Visionneuse d'images",
+      "summary": "Parcourir les images PNG et JPEG"
+    },
+    "id_ID": {
+      "description": "Penjelajah berkas yang hanya menampilkan folder dan gambar PNG/JPEG sebagai thumbnail; ketuk gambar untuk melihatnya layar penuh.",
+      "name": "Penampil Gambar",
+      "summary": "Jelajahi gambar PNG dan JPEG"
+    },
+    "it_IT": {
+      "description": "Un gestore di file che mostra solo cartelle e immagini PNG/JPEG come miniature; tocca un'immagine per visualizzarla a schermo intero.",
+      "name": "Visualizzatore immagini",
+      "summary": "Sfoglia immagini PNG e JPEG"
+    },
+    "ja_JP": {
+      "description": "フォルダーと PNG/JPEG 画像のみをサムネイル表示するファイルブラウザーです。画像をタップすると全画面で表示します。",
+      "name": "画像ブラウザー",
+      "summary": "PNG と JPEG の画像を閲覧"
+    },
+    "pl_PL": {
+      "description": "Przeglądarka plików wyświetlająca tylko foldery oraz obrazy PNG/JPEG jako miniatury; dotknij obrazu, aby otworzyć go na pełnym ekranie.",
+      "name": "Przeglądarka obrazów",
+      "summary": "Przeglądaj obrazy PNG i JPEG"
+    },
+    "pt_BR": {
+      "description": "Um navegador de arquivos que mostra apenas pastas e imagens PNG/JPEG como miniaturas; toque em uma imagem para vê-la em tela cheia.",
+      "name": "Visualizador de Imagens",
+      "summary": "Navegar por imagens PNG e JPEG"
+    },
+    "ru_RU": {
+      "description": "Файловый браузер, показывающий только папки и изображения PNG/JPEG в виде миниатюр; нажмите на изображение, чтобы открыть его на весь экран.",
+      "name": "Просмотр изображений",
+      "summary": "Просмотр изображений PNG и JPEG"
+    },
+    "tr_TR": {
+      "description": "Yalnızca klasörleri ve PNG/JPEG görselleri küçük resim olarak gösteren dosya tarayıcısı; tam ekranda görmek için bir görsele dokunun.",
+      "name": "Görüntü Görüntüleyici",
+      "summary": "PNG ve JPEG görsellerine göz atın"
+    },
+    "uk_UA": {
+      "description": "Файловий браузер, який показує лише теки та зображення PNG/JPEG як мініатюри; торкніться зображення, щоб відкрити його на весь екран.",
+      "name": "Перегляд зображень",
+      "summary": "Перегляд зображень PNG і JPEG"
+    },
+    "vi_VN": {
+      "description": "Trình duyệt tệp chỉ hiển thị thư mục và ảnh PNG/JPEG dưới dạng ảnh thu nhỏ; nhấn vào ảnh để xem toàn màn hình.",
+      "name": "Trình xem ảnh",
+      "summary": "Duyệt ảnh PNG và JPEG"
     },
     "zh_CN": {
       "description": "只显示文件夹与 PNG/JPEG 图片缩略图的文件浏览器，点选图片可全屏查看。",

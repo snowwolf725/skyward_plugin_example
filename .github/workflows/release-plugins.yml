@@ -1,0 +1,188 @@
+name: Release plug-ins
+
+# Every day at 02:00 Asia/Taipei (18:00 UTC). GitHub cron is always UTC.
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      plugins: ${{ steps.scan.outputs.plugins }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # need the tags
+
+      - id: scan
+        name: Find plug-ins whose <id>_<version> tag does not exist yet
+        run: |
+          set -euo pipefail
+          plugins='[]'
+          for manifest in */resources/plugin.json; do
+            [ -f "$manifest" ] || continue
+            dir="${manifest%%/*}"
+            id="$(jq -r '.id // empty' "$manifest")"
+            version="$(jq -r '.version // empty' "$manifest")"
+            if [ -z "$id" ] || [ -z "$version" ]; then
+              echo "::warning::$manifest has no id/version, skipping"
+              continue
+            fi
+            tag="${id}_${version}"
+            if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
+              echo "${tag}: already released, skipping"
+              continue
+            fi
+            echo "${tag}: not released yet, queueing build of ${dir}"
+            plugins="$(jq -c \
+              --arg dir "$dir" --arg id "$id" \
+              --arg version "$version" --arg tag "$tag" \
+              '. + [{dir: $dir, id: $id, version: $version, tag: $tag}]' \
+              <<<"$plugins")"
+          done
+          echo "plugins=${plugins}" >> "$GITHUB_OUTPUT"
+
+  release:
+    needs: discover
+    if: needs.discover.outputs.plugins != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        plugin: ${{ fromJSON(needs.discover.outputs.plugins) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (edition 2024) with the Android target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk --locked
+
+      - name: Build ${{ matrix.plugin.tag }}.zip
+        env:
+          # ubuntu-latest runners ship an Android NDK; cargo-ndk finds it
+          # through ANDROID_NDK_HOME (already set on the runner).
+          PLUGIN_DIR: ${{ matrix.plugin.dir }}
+          TAG: ${{ matrix.plugin.tag }}
+        run: |
+          set -euo pipefail
+          echo "NDK: ${ANDROID_NDK_HOME:-<unset>}"
+          cd "$PLUGIN_DIR"
+          ./build.sh --out "$GITHUB_WORKSPACE/${TAG}.zip"
+          ls -l "$GITHUB_WORKSPACE/${TAG}.zip"
+
+      - name: Publish release ${{ matrix.plugin.tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ matrix.plugin.tag }}
+          PLUGIN_ID: ${{ matrix.plugin.id }}
+          PLUGIN_VERSION: ${{ matrix.plugin.version }}
+          PLUGIN_DIR: ${{ matrix.plugin.dir }}
+        run: |
+          set -euo pipefail
+          # gh creates the <id>_<version> tag at this commit when the
+          # release is published.
+          gh release create "$TAG" "${TAG}.zip" \
+            --title "${PLUGIN_ID} ${PLUGIN_VERSION}" \
+            --notes "Skyward plug-in \`${PLUGIN_ID}\` version ${PLUGIN_VERSION}, built from \`${PLUGIN_DIR}/\` by the daily release workflow."
+
+      - name: Record package size and hash for the manifest update
+        env:
+          TAG: ${{ matrix.plugin.tag }}
+          PLUGIN_DIR: ${{ matrix.plugin.dir }}
+          PLUGIN_ID: ${{ matrix.plugin.id }}
+          PLUGIN_VERSION: ${{ matrix.plugin.version }}
+        run: |
+          set -euo pipefail
+          size="$(stat -c %s "${TAG}.zip")"
+          sha256="$(sha256sum "${TAG}.zip" | cut -d' ' -f1)"
+          jq -n \
+            --arg dir "$PLUGIN_DIR" --arg id "$PLUGIN_ID" \
+            --arg version "$PLUGIN_VERSION" --arg tag "$TAG" \
+            --argjson size "$size" --arg sha256 "$sha256" \
+            '{dir: $dir, id: $id, version: $version, tag: $tag,
+              package_size: $size, package_sha256: $sha256}' \
+            > "released-${TAG}.json"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: released-${{ matrix.plugin.tag }}
+          path: released-${{ matrix.plugin.tag }}.json
+
+  update-manifests:
+    needs: [discover, release]
+    # Run even if one plug-in failed to build, as long as something was
+    # queued; the artifact download below simply finds fewer files.
+    if: always() && needs.discover.outputs.plugins != '[]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: released-*
+          merge-multiple: true
+          path: released
+
+      - name: Rewrite each released plug-in's manifest.json
+        env:
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          records=(released/released-*.json)
+          if [ "${#records[@]}" -eq 0 ]; then
+            echo "Nothing was released, no manifests to update."
+            exit 0
+          fi
+          for record in "${records[@]}"; do
+            dir="$(jq -r .dir "$record")"
+            tag="$(jq -r .tag "$record")"
+            # Every value comes from the plug-in's own plugin.json, plus
+            # the package facts recorded at release time. The file is
+            # created when it does not exist yet.
+            jq \
+              --arg screenshot "https://raw.githubusercontent.com/${REPO}/refs/heads/${BRANCH}/${dir}/preview.png" \
+              --arg info "https://raw.githubusercontent.com/${REPO}/refs/heads/${BRANCH}/${dir}/resources/plugin.json" \
+              --arg package "https://github.com/${REPO}/releases/download/${tag}/${tag}.zip" \
+              --argjson size "$(jq .package_size "$record")" \
+              --arg sha256 "$(jq -r .package_sha256 "$record")" \
+              '{
+                 id: .id,
+                 name: .localizations.en.name,
+                 version: .version,
+                 category: .category,
+                 summary: .localizations.en.summary,
+                 screenshot: $screenshot,
+                 plugin_info_url: $info,
+                 package_url: $package,
+                 package_size: $size,
+                 package_sha256: $sha256
+               }' \
+              "${dir}/resources/plugin.json" > "${dir}/manifest.json"
+            echo "Updated ${dir}/manifest.json for ${tag}"
+          done
+
+      - name: Commit the manifest updates
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*/manifest.json'
+          if git diff --cached --quiet; then
+            echo "Manifests already up to date, nothing to commit."
+            exit 0
+          fi
+          git commit -m "Update plug-in manifests after release"
+          git push

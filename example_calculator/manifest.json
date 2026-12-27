@@ -1,12 +1,12 @@
 {
-      "id": "calculator",
-      "name": "Skyward Calculator",
-      "version": "0.1.2",
-      "category": "tools",
-      "summary": "A touch calculator with addition, subtraction, multiplication and division.",
-      "screenshot": "https://github.com/snowwolf725/skyward_plugin_example/blob/main/example_calculator/preview.png?raw=true",
-      "plugin_info_url": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example_calculator/resources/plugin.json",
-      "package_url": "https://github.com/snowwolf725/skyward_plugin_example/releases/download/v0.1.2/calculator.zip",
-      "package_size": 194386,
-      "package_sha256": "7debb0a896deb0ea1ac4d88bf358b624c7a7189e9bf41c4d18dfc4c82040b99f"
+  "id": "calculator",
+  "name": "Calculator",
+  "version": "0.1.1",
+  "category": "tools",
+  "summary": "Add, subtract, multiply and divide",
+  "screenshot": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example_calculator/preview.png",
+  "plugin_info_url": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example_calculator/resources/plugin.json",
+  "package_url": "https://github.com/snowwolf725/skyward_plugin_example/releases/download/calculator_0.1.1/calculator_0.1.1.zip",
+  "package_size": 197942,
+  "package_sha256": "70577b5f1760bd3445e90b1bb1f826102540edf8a24e52cb1ca820bd5e29d993"
 }

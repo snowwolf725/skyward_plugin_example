@@ -1,0 +1,12 @@
+{
+  "id": "ksu-modules",
+  "name": "KernelSU Modules",
+  "version": "0.1.0",
+  "category": "tools",
+  "summary": "Enable, disable, or remove KernelSU modules",
+  "screenshot": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example-ksu-modules/preview.png",
+  "plugin_info_url": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example-ksu-modules/resources/plugin.json",
+  "package_url": "https://github.com/snowwolf725/skyward_plugin_example/releases/download/ksu-modules_0.1.0/ksu-modules_0.1.0.zip",
+  "package_size": 178720,
+  "package_sha256": "c97645034d27d721b7f6ecf177c6169f5b54e2f76908bfca425de28b040415ab"
+}

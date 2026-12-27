@@ -1,0 +1,12 @@
+{
+  "id": "image-browser",
+  "name": "Image Browser",
+  "version": "0.1.0",
+  "category": "multimedia",
+  "summary": "Browse PNG and JPEG images",
+  "screenshot": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example_image_browser/preview.png",
+  "plugin_info_url": "https://raw.githubusercontent.com/snowwolf725/skyward_plugin_example/refs/heads/main/example_image_browser/resources/plugin.json",
+  "package_url": "https://github.com/snowwolf725/skyward_plugin_example/releases/download/image-browser_0.1.0/image-browser_0.1.0.zip",
+  "package_size": 335445,
+  "package_sha256": "8ef74200aad1898d642263ec7bbd1136685d695d8a5e82c20d8e229cc5c62e0e"
+}

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "example",
   "name": "Skyward network example",
-  "version": "0.2",
+  "version": "0.2.0",
   "description": "Smallest closed-loop proof of a plug-in GET through the host API.",
   "type": "ui-runtime",
   "category": "tools",

@@ -48,8 +48,9 @@ fn ask(me: &mut Instance) {
 }
 
 unsafe extern "C" fn create(host: *const HostApi) -> *mut c_void {
-    let mut me = Box::new(Instance { host, id: 0, state: State::Waiting, body: Vec::new(), tried: 0 });
-    ask(&mut me);
+    // Do not call the host here: the child must send `Ready` first. The first
+    // HTTP request is started from `render`, after the host is pumping IPC.
+    let me = Box::new(Instance { host, id: 0, state: State::Waiting, body: Vec::new(), tried: 0 });
     Box::into_raw(me) as *mut c_void
 }
 
@@ -77,6 +78,12 @@ unsafe extern "C" fn render(instance: *mut c_void, data: *mut c_void, w: u32, h:
     let me = unsafe { &mut *(instance as *mut Instance) };
     let host = unsafe { &*me.host };
     let (w, h) = (w as f32, h as f32);
+
+    // Start the initial request on the first frame. `http_get` is a
+    // request/acknowledgement call, so it must not run before `Ready`.
+    if me.id == 0 && me.tried == 0 {
+        ask(me);
+    }
 
     // The host's loop wakes and redraws as the answer arrives; this render
     // is where the plug-in finally takes it.
